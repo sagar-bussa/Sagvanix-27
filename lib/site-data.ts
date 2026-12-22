@@ -153,7 +153,7 @@ export const FACULTY_COORDINATORS = [
 export const STUDENT_COORDINATORS = [
   { name: 'SHAIK SALEEM', phone: '8978162416' },
   { name: 'M. ANUSHA', phone: '7207124930' },
-  { name: 'G. R. VARSHA', phone: '9391672163' },
+  { name: 'B. SRI SAGAR', phone: '6305874514' },
   { name: 'R. ESHWARAPRASAD', phone: '7815992863' },
 ]
 
