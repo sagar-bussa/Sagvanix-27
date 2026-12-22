@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-display: var(--font-orbitron), 'Orbitron', sans-serif;
+  --font-body: var(--font-rajdhani), 'Rajdhani', sans-serif;
+  --font-sans: var(--font-rajdhani), 'Rajdhani', sans-serif;
+
+  --color-void: #ffffff;
+  --color-panel: #fff8f2;
+  --color-ink: #111111;
+  --color-brand: #ea580c;
+  --color-brand-soft: #f97316;
+
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+}
+
+@utility clip-corner {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+@utility clip-btn {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+@utility text-glow {
+  text-shadow:
+    0 0 14px rgba(234,88,12, 0.22),
+    0 0 36px rgba(234,88,12, 0.12);
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(rgba(234,88,12, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234,88,12, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility pcb-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke-width='1.2'%3E%3Cg stroke='%23ff7a1a' stroke-opacity='0.12'%3E%3Cpath d='M0 40h60l20 20h60'/%3E%3Cpath d='M240 180h-50l-20-20h-50v-40'/%3E%3Cpath d='M90 240v-50l20-20'/%3E%3C/g%3E%3Cg stroke='%23c2410c' stroke-opacity='0.12'%3E%3Cpath d='M180 0v50l-20 20v40'/%3E%3Cpath d='M0 140h40l20 20v40'/%3E%3C/g%3E%3Cg fill='%23ff7a1a' fill-opacity='0.22'%3E%3Ccircle cx='140' cy='60' r='3'/%3E%3Ccircle cx='120' cy='120' r='3'/%3E%3Ccircle cx='110' cy='170' r='3'/%3E%3C/g%3E%3Cg fill='%23c2410c' fill-opacity='0.22'%3E%3Ccircle cx='160' cy='110' r='3'/%3E%3Ccircle cx='60' cy='200' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  mask-image: radial-gradient(ellipse at center, transparent 30%, black 85%);
+}
+
+@utility animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@utility animate-grid-scroll {
+  animation: gridScroll 24s linear infinite;
+}
+
+@utility animate-pulse-glow {
+  animation: pulseGlow 3.2s ease-in-out infinite;
+}
+
+@utility animate-scan {
+  animation: scan 9s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes gridScroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 56px;
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff3e8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ea580c, #f97316);
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
