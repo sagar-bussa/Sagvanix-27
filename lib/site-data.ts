@@ -17,7 +17,7 @@ export const FAQS = [
   { q: 'Is it a 24-hour hackathon?', a: 'Yes, it is a 24-hour innovation and development event.' },
   {
     q: 'What are the tracks?',
-    a: 'VLSI FPGA, IoT, Wireless Communication with Resources, Web Development and Mobile Application Development.',
+    a: 'IoT & Embedded System, Wireless Communication, VLSI & FPGA, and Web & Mobile Applications.',
   },
   { q: 'What is the team size?', a: '3 or 4 members per team.' },
   {
@@ -78,19 +78,19 @@ export const FULL_NAME_HINT = 'Enter your full name as it should appear on the c
 
 export const DOMAINS = [
   {
-    name: 'VLSI FPGA',
-    desc: 'Design and innovate at the silicon level — from circuit design to chip architecture.',
-  },
-  {
-    name: 'IOT AND EMBEDDED SYSTEMS',
+    name: 'IOT & EMBEDDED SYSTEM',
     desc: 'Connect the physical world with smart, sensor-driven, networked solutions.',
   },
   {
-    name: 'WIRELESS COMMUNICATION WITH RESOURCES',
-    desc: 'Model, simulate and solve complex engineering problems with RESOURCES.',
+    name: 'WIRELESS COMMUNICATION',
+    desc: 'Model, simulate and build reliable next-generation wireless communication solutions.',
   },
   {
-    name: 'WEB DEVELOPMENT & MOBILE APPLICATION',
+    name: 'VLSI & FPGA',
+    desc: 'Design and innovate at the silicon level — from circuit design to chip architecture.',
+  },
+  {
+    name: 'WEB & MOBILE APPLICATIONS',
     desc: 'Build modern web platforms and mobile applications that scale and delight.',
   },
 ]

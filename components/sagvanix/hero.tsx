@@ -25,9 +25,15 @@ export function Hero({ onRegister }: { onRegister: () => void }) {
         <p className="font-body tracking-[0.5em] text-brand text-xs md:text-sm uppercase mb-6 animate-float">
           {EVENT.type}
         </p>
-        <h1 className="font-display font-black text-5xl sm:text-7xl md:text-8xl tracking-wider text-ink text-glow leading-tight">
-          SAGVANIX
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-brand-soft">{"'27"}</span>
+        <h1 className="flex justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/sagvanix-title.webp"
+            alt="SAGVANIX'27"
+            width={1640}
+            height={318}
+            className="w-full max-w-[820px] h-auto select-none drop-shadow-[0_0_24px_rgba(234,88,12,0.18)]"
+          />
         </h1>
         <p className="mt-5 font-display text-base md:text-xl font-bold tracking-[0.2em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-brand to-brand-soft text-balance">
           {TAGLINE}
