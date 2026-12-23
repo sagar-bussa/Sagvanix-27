@@ -379,10 +379,29 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
                   Registration Fee: <span className="font-bold text-brand">₹{FEE_PER_HEAD} per head</span>
                 </p>
                 <p className="font-body text-neutral-600 mt-3 text-sm leading-relaxed">{PAYMENT_INSTRUCTIONS}</p>
+                <div className="mt-5 flex flex-col items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/payment-qr.png"
+                    alt="SAGVANIX'27 UPI Payment QR Code"
+                    className="w-full max-w-[260px] h-auto rounded border border-brand/30 bg-white p-1.5 shadow-[0_0_20px_rgba(234,88,12,0.12)]"
+                  />
+                  <a
+                    href="/payment-qr.png"
+                    download="SAGVANIX27-Payment-QR.png"
+                    className="font-body text-xs tracking-[0.15em] uppercase text-brand hover:text-brand-soft underline underline-offset-4 mt-2.5 transition-colors"
+                  >
+                    Download QR Code
+                  </a>
+                </div>
               </div>
 
               <div className="mt-5">
                 <p className={labelClass}>Payment Screenshot * (JPG, JPEG or PNG, max 4 MB)</p>
+                <p className="font-body text-sm font-semibold text-brand mb-2 flex items-start gap-2">
+                  <TriangleAlert className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+                  <span>Note: Rename the payment screenshot file name with UTR ID and then upload.</span>
+                </p>
                 <label
                   htmlFor="reg-screenshot"
                   className="flex items-center justify-center gap-3 cursor-pointer clip-btn border border-dashed border-brand/40 bg-void/50 px-4 py-5 font-body text-neutral-700 hover:border-brand hover:bg-brand/5 transition-colors"

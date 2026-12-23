@@ -53,7 +53,7 @@ export const FEE_PER_HEAD = 399
 export const FEE_LABEL = '₹399 PER HEAD'
 
 export const PAYMENT_INSTRUCTIONS =
-  'Pay the registration fee of ₹399 per head using the QR code / UPI details provided by the organizing team, then upload the payment screenshot below.'
+  'Pay the registration fee of ₹399 per head by scanning the QR code below, then upload the payment screenshot.'
 
 export const EVENT = {
   name: "SAGVANIX'27",
