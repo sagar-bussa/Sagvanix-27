@@ -3,8 +3,8 @@ import { DOMAINS, FEE_PER_HEAD, YEARS } from '@/lib/site-data'
 export const MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024
 export const ALLOWED_IMAGE_MIME_TYPES = ['image/jpeg', 'image/jpg', 'image/png'] as const
 export const PHONE_RE = /^\d{10}$/
-export const GMAIL_RE = /^[A-Za-z0-9._%+-]+@gmail\.com$/i
-export const UTR_RE = /^\d{12}$/
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+export const UTR_RE = /^[A-Za-z0-9]{10,22}$/
 
 const DOMAIN_NAMES: ReadonlySet<string> = new Set(DOMAINS.map((d) => d.name))
 const YEAR_OPTIONS: ReadonlySet<string> = new Set(YEARS)
@@ -58,7 +58,7 @@ export function validateRegistrationInput(
   const branch = normalizeSingleLine(input.branch)
   const year = typeof input.year === 'string' ? input.year.trim() : ''
   const domain = typeof input.domain === 'string' ? input.domain.trim() : ''
-  const utrId = typeof input.utrId === 'string' ? input.utrId.trim() : ''
+  const utrId = typeof input.utrId === 'string' ? input.utrId.trim().toUpperCase() : ''
 
   if (!teamName) return { ok: false, error: 'Team name is required.' }
   if (teamName.length > 120) return { ok: false, error: 'Team name must be 120 characters or fewer.' }
@@ -98,15 +98,17 @@ export function validateRegistrationInput(
     if (!name) return { ok: false, error: `${who} full name is required.` }
     if (name.length > 120) return { ok: false, error: `${who} full name must be 120 characters or fewer.` }
     if (!PHONE_RE.test(phone)) return { ok: false, error: `${who} phone number must be exactly 10 digits.` }
-    if (!GMAIL_RE.test(email)) {
-      return { ok: false, error: `${who} email must be a valid Gmail address ending with @gmail.com.` }
+    if (!EMAIL_RE.test(email)) {
+      return { ok: false, error: `${who} email must be a valid email address.` }
     }
     if (email.length > 254) return { ok: false, error: `${who} email is too long.` }
 
     normalizedMembers.push({ name, phone, email })
   }
 
-  if (!UTR_RE.test(utrId)) return { ok: false, error: 'UTR ID must be exactly 12 digits.' }
+  if (!UTR_RE.test(utrId)) {
+    return { ok: false, error: 'UTR / Transaction ID must be 10–22 letters or digits.' }
+  }
   if (!input.confirm) {
     return { ok: false, error: 'Please confirm that the registration details are correct.' }
   }

@@ -38,7 +38,7 @@ export const FAQS = [
   },
 ]
 
-export const CONTACT_EMAIL = 'sagvanix@gmail.com'
+export const CONTACT_EMAIL = 'sagvanix@cmrtc.ac.in'
 
 export const CONTACT_LINKS = [
   {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
 import { CircleCheck, LoaderCircle, TriangleAlert, Upload, X } from 'lucide-react'
 import {
   FEE_PER_HEAD,
@@ -79,12 +79,46 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
   const [registrationId, setRegistrationId] = useState<string | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
+  const previewUrlRef = useRef<string | null>(null)
+  const submittingRef = useRef(false)
 
   const teamCount = Number(form.teamSize)
 
   useEffect(() => {
+    previewUrlRef.current = previewUrl
+  }, [previewUrl])
+
+  useEffect(() => {
+    submittingRef.current = submitting
+  }, [submitting])
+
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+    }
+  }, [])
+
+  const handleClose = useCallback(() => {
+    if (submittingRef.current) return
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current)
+      previewUrlRef.current = null
+    }
+    setForm(initialForm)
+    setScreenshot(null)
+    setPreviewUrl(null)
+    setSubmitted(false)
+    setRegistrationId(null)
+    setFileError(null)
+    setFormError(null)
+    onClose()
+  }, [onClose])
+
+  useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && handleClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose()
+    }
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
@@ -92,8 +126,7 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
       document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', onKey)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open])
+  }, [open, handleClose])
 
   const setField = (key: 'teamName' | 'college' | 'branch' | 'year' | 'domain' | 'teamSize') =>
     (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -110,26 +143,38 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
     setFormError(null)
   }
 
+  function clearSelectedFile() {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current)
+      previewUrlRef.current = null
+    }
+    setScreenshot(null)
+    setPreviewUrl(null)
+  }
+
   function handleFile(e: ChangeEvent<HTMLInputElement>) {
     setFileError(null)
     const file = e.target.files?.[0] ?? null
     if (!file) {
-      if (previewUrl) URL.revokeObjectURL(previewUrl)
-      setScreenshot(null)
-      setPreviewUrl(null)
+      clearSelectedFile()
       return
     }
-    if (!(ALLOWED_IMAGE_MIME_TYPES as readonly string[]).includes(file.type.toLowerCase())) {
+    const mime = file.type.toLowerCase()
+    const hasAllowedMime = (ALLOWED_IMAGE_MIME_TYPES as readonly string[]).includes(mime)
+    const hasAllowedExt = /\.(jpe?g|png)$/i.test(file.name)
+    if (!hasAllowedMime && !(mime === '' && hasAllowedExt)) {
+      clearSelectedFile()
       setFileError('Payment screenshot must be a JPG, JPEG or PNG image.')
       e.target.value = ''
       return
     }
     if (file.size > MAX_SCREENSHOT_BYTES) {
+      clearSelectedFile()
       setFileError('Payment screenshot must be 4 MB or smaller.')
       e.target.value = ''
       return
     }
-    if (previewUrl) URL.revokeObjectURL(previewUrl)
+    clearSelectedFile()
     setScreenshot(file)
     setPreviewUrl(URL.createObjectURL(file))
   }
@@ -143,6 +188,7 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
       return
     }
     setSubmitting(true)
+    submittingRef.current = true
     setFileError(null)
     setFormError(null)
     try {
@@ -186,20 +232,9 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
         'Unable to reach the registration server. Please check your connection and try again, or contact a coordinator.',
       )
     } finally {
+      submittingRef.current = false
       setSubmitting(false)
     }
-  }
-
-  function handleClose() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl)
-    setForm(initialForm)
-    setScreenshot(null)
-    setPreviewUrl(null)
-    setSubmitted(false)
-    setRegistrationId(null)
-    setFileError(null)
-    setFormError(null)
-    onClose()
   }
 
   if (!open) return null
@@ -216,13 +251,38 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
         <button
           type="button"
           onClick={handleClose}
+          disabled={submitting}
           aria-label="Close"
-          className="absolute top-3 right-3 z-10 p-2 text-neutral-700 hover:text-ink hover:bg-brand/20 transition-colors"
+          className="absolute top-3 right-3 z-10 p-2 text-neutral-700 hover:text-ink hover:bg-brand/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {submitted ? (
+        {!REGISTRATION_OPEN ? (
+          <div className="p-10 text-center">
+            <TriangleAlert className="w-16 h-16 text-red-700 mx-auto" aria-hidden="true" />
+            <h3 className="font-display text-2xl font-extrabold text-ink uppercase mt-6">Registrations Closed</h3>
+            <p className="font-body text-neutral-700 mt-4 max-w-md mx-auto leading-relaxed">
+              {"Registrations for SAGVANIX'27 are currently closed. Please contact a coordinator if you need assistance."}
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="#faculty-coordinators"
+                onClick={handleClose}
+                className="clip-btn font-display text-sm font-bold tracking-widest uppercase px-8 py-3 border border-brand/50 text-brand hover:bg-brand/10 transition-colors"
+              >
+                Contact Coordinators
+              </a>
+              <button
+                type="button"
+                onClick={handleClose}
+                className="clip-btn font-display text-sm font-bold tracking-widest uppercase px-8 py-3 bg-gradient-to-r from-brand to-brand-soft text-void hover:shadow-[0_0_26px_rgba(234,88,12,0.55)] transition-shadow"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        ) : submitted ? (
           <div className="p-10 text-center">
             <CircleCheck className="w-16 h-16 text-brand mx-auto" aria-hidden="true" />
             <h3 className="font-display text-2xl font-extrabold text-ink uppercase mt-6">Registration Received</h3>
@@ -362,7 +422,7 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
                           className={inputClass}
                           value={member.email}
                           onChange={setMember(i, 'email')}
-                          placeholder={i === 0 ? 'leader@gmail.com' : `member${i + 1}@gmail.com`}
+                          placeholder={i === 0 ? 'leader@example.com' : `member${i + 1}@example.com`}
                           required
                         />
                       </Field>
@@ -417,7 +477,7 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
                   onChange={handleFile}
                 />
                 {fileError && (
-                  <p className="font-body text-sm text-red-400 mt-2 flex items-center gap-2" role="alert">
+                  <p className="font-body text-sm font-medium text-red-700 mt-2 flex items-center gap-2" role="alert">
                     <TriangleAlert className="w-4 h-4" aria-hidden="true" /> {fileError}
                   </p>
                 )}
@@ -440,13 +500,16 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
                   className={inputClass}
                   value={form.utrId}
                   onChange={(e) => {
-                    setForm((f) => ({ ...f, utrId: e.target.value.replace(/\D/g, '').slice(0, 12) }))
+                    setForm((f) => ({
+                      ...f,
+                      utrId: e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 22),
+                    }))
                     setFormError(null)
                   }}
-                  placeholder="e.g. 123456789012"
-                  inputMode="numeric"
-                  pattern="\d{12}"
-                  maxLength={12}
+                  placeholder="e.g. 123456789012 or T2412..."
+                  autoCapitalize="characters"
+                  pattern="[A-Za-z0-9]{10,22}"
+                  maxLength={22}
                   required
                 />
               </Field>
@@ -470,7 +533,7 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
             </div>
 
             {formError && (
-              <p className="mt-5 font-body text-sm text-red-400 flex items-start gap-2" role="alert">
+              <p className="mt-5 font-body text-sm font-medium text-red-700 flex items-start gap-2" role="alert">
                 <TriangleAlert className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" /> {formError}
               </p>
             )}

@@ -61,11 +61,11 @@ export function RegistrationStatus() {
       className={`clip-btn inline-flex items-center gap-2 border px-4 py-1.5 font-display text-xs md:text-sm font-bold tracking-[0.3em] uppercase ${
         REGISTRATION_OPEN
           ? 'border-brand/50 bg-brand/10 text-brand'
-          : 'border-red-400/50 bg-red-400/10 text-red-400'
+          : 'border-red-600/40 bg-red-600/10 text-red-700'
       }`}
     >
       <span
-        className={`h-2 w-2 rounded-full ${REGISTRATION_OPEN ? 'bg-brand animate-pulse' : 'bg-red-400'}`}
+        className={`h-2 w-2 rounded-full ${REGISTRATION_OPEN ? 'bg-brand animate-pulse' : 'bg-red-600'}`}
         aria-hidden="true"
       />
       {REGISTRATION_STATUS}

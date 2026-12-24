@@ -392,9 +392,9 @@ async function findDuplicate(
   }
 
   const utrIds = data.valueRanges?.[1]?.values ?? []
-  const targetUtr = utrId.trim()
+  const targetUtr = utrId.trim().toUpperCase()
   for (const row of utrIds) {
-    if (String(row[0] ?? '').trim() === targetUtr) {
+    if (String(row[0] ?? '').trim().toUpperCase() === targetUtr) {
       return 'utr_id'
     }
   }

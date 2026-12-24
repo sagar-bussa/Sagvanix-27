@@ -42,7 +42,7 @@ export function MoreFaqs() {
         />
         <p id="more-faqs-help" className="font-body text-sm text-neutral-600 leading-relaxed">
           {error ? (
-            <span className="text-red-400" role="alert">
+            <span className="text-red-700 font-medium" role="alert">
               {error}
             </span>
           ) : (
